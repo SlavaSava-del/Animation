@@ -1,0 +1,101 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --index: calc(1vw + 1vh);
+    --swiper-theme-color: #606972;
+    --swiper-navigation-size: 35px;
+    --swiper-navigation-sides-offset: 40px;
+    --swiper-pagination-bottom: 30px;
+    --swiper-pagination-color: #a2a9b0;
+    --swiper-pagination-bullet-inactive-color: #444b5e;
+    --swiper-pagination-bullet-inactive-opacity: 1;
+}
+
+body {
+    background-color: #000;
+    color: #fff;
+}
+
+.slider {
+    height: 100vh;
+}
+
+.slider .slide {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.slide__content {
+    text-align: center;
+    opacity: 0;
+    transition: opacity .25s ease;
+}
+
+.swiper-slide-active .slide__content{
+    opacity: 1;
+}
+
+.slide__content h2 {
+    position: relative;
+    font-size: calc(var(--index) * 4);
+    text-transform: uppercase;
+    letter-spacing: calc(var(--index) * 1.65);
+    margin-bottom: calc(var(--index) * 2.3);
+}
+
+.slide__content h2::after {
+    content: '';
+    height: 1px;
+    width: 20%;
+    background-color: rgba(255 255 255 /0.35);
+    position: absolute;
+    left: 40%;
+    bottom: calc(var(--index) * -0.8);
+}
+
+.slide__content p {
+    font-size: calc(var(--index) * 0.9);
+    text-transform: uppercase;
+    color: rgba(255 255 255 /0.8);
+    letter-spacing: calc(var(--index) * 0.8);
+    margin-bottom: calc(var(--index) * 2.45);
+}
+
+button {
+    --button-color: rgba(255 255 255 /.9);
+    padding: 9px 30px;
+    font-size: 17px;
+    border-radius: 10em;
+    background-color: transparent;
+    border: 2px solid var(--button-color);
+    color: var(--button-color);
+    text-transform: uppercase;
+    letter-spacing: .2rem;
+}
+
+.slider-navigation > * {
+    border: 1.5px solid var(--swiper-theme-color);
+    border-radius: 10em;
+    width: 50px;
+    height: 50px;
+}
+
+.video-background {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.7;
+    transition: opacity 2s ease;
+}
+
+.video-background.change {
+    opacity: 1;
+}
